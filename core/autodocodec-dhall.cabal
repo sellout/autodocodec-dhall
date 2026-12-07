@@ -197,7 +197,7 @@ library
   --     in your stack. I’m happy to support wider bounds when feasible.
   build-depends:
     aeson ^>= {2.1.2, 2.2.1},
-    autodocodec ^>= {0.4.2, 0.5.0, 0.7.0},
+    autodocodec ^>= {0.4.2, 0.5.0, 0.6.0, 0.7.0},
     containers ^>= {0.6.7, 0.7},
     contravariant ^>= {1.5.5},
     dhall ^>= {1.42.1},
@@ -209,7 +209,7 @@ library
     scientific ^>= {0.3.7},
     semigroupoids ^>= {6.0.0},
     text ^>= {2.0.1, 2.1},
-    unordered-containers ^>= {0.2.15},
+    unordered-containers ^>= {0.2.21},
     vector ^>= {0.12.3, 0.13.0},
   exposed-modules:
     Autodocodec.Dhall
@@ -257,7 +257,7 @@ test-suite spec
     tests
   main-is: spec.hs
   build-depends:
-    autodocodec ^>= {0.4.2, 0.5.0, 0.7.0},
+    autodocodec ^>= {0.4.2, 0.5.0, 0.6.0, 0.7.0},
     autodocodec-dhall,
     containers ^>= {0.6.7, 0.7},
     dhall ^>= {1.42.1},
