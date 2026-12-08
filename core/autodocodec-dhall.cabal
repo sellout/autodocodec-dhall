@@ -29,8 +29,8 @@ tested-with:
   GHC == {
     9.6.1, 9.6.7,
     9.8.1, 9.8.4,
-    9.10.1, 9.10.2, 9.10.3,
-    9.12.1, 9.12.2
+    9.10.1, 9.10.3,
+    9.12.1, 9.12.3, 9.12.5
   }
 
 homepage: https://github.com/sellout/autodocodec-dhall#readme
@@ -45,17 +45,25 @@ source-repository this
   type: git
   location: https://github.com/sellout/autodocodec-dhall.git
   subdir: core
-  -- NB: This is the repo version, which is distinct from the package version.
+  -- NOTE: This is the repo version, which is distinct from the package version.
   tag: v0.1.0
 
 custom-setup
   setup-depends:
-    -- TODO: Due to haskell/cabal#3751, `Cabal` has to be specified even though
+    -- WAIT: Due to haskell/cabal#3751, `Cabal` has to be specified even though
     --       there’s no direct dependency. Its lower bound needs to be at least
     --       as high as `cabal-version` at the top of this file, and Hackage
     --       requires it to have _some_ upper bound. (Since there’s no direct
     --       dependency, it doesn’t use PVP bounds.)
-    Cabal >= 3.0 && < 99,
+    --
+    -- WAIT: Cabal 3.10 through 3.10.2 can’t load plugins from `ghc-options`
+    --       when registering a package, so they’re excluded. See
+    --       haskell/cabal#9375.
+    --
+    -- NOTE: Only registering the package into the store exercises this, which
+    --       is to say consuming it as a dependency. Building it on its own
+    --       cannot, so a green build without the exclusion means nothing.
+    Cabal (>= 3.0.0 && < 3.10) || (>= 3.10.3 && < 99),
     base ^>= {4.18.0, 4.19.0, 4.20.0, 4.21.0},
     cabal-doctest ^>= {1.0.0},
 
@@ -189,7 +197,7 @@ library
   --     in your stack. I’m happy to support wider bounds when feasible.
   build-depends:
     aeson ^>= {2.1.2, 2.2.1},
-    autodocodec ^>= {0.4.2, 0.5.0, 0.7.0},
+    autodocodec ^>= {0.4.2, 0.5.0, 0.6.0, 0.7.0},
     containers ^>= {0.6.7, 0.7},
     contravariant ^>= {1.5.5},
     dhall ^>= {1.42.1},
@@ -201,7 +209,7 @@ library
     scientific ^>= {0.3.7},
     semigroupoids ^>= {6.0.0},
     text ^>= {2.0.1, 2.1},
-    unordered-containers ^>= {0.2.15},
+    unordered-containers ^>= {0.2.21},
     vector ^>= {0.12.3, 0.13.0},
   exposed-modules:
     Autodocodec.Dhall
@@ -219,8 +227,8 @@ test-suite doctests
   build-depends:
     autodocodec-dhall,
     doctest ^>= {0.21.1, 0.22.2, 0.23.0, 0.24.2, 0.25.0},
-  -- NB: Adjust this to contain any components that may have doctests (including
-  --     executables).
+  -- NOTE: Adjust this to contain any components that may have doctests
+  --       (including executables).
   x-doctest-components:
     lib
   -- TODO: The sections below here are necessary because we don’t have control
@@ -249,7 +257,7 @@ test-suite spec
     tests
   main-is: spec.hs
   build-depends:
-    autodocodec ^>= {0.4.2, 0.5.0, 0.7.0},
+    autodocodec ^>= {0.4.2, 0.5.0, 0.6.0, 0.7.0},
     autodocodec-dhall,
     containers ^>= {0.6.7, 0.7},
     dhall ^>= {1.42.1},
